@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1E3A8A;
+  --color-navy-glow: rgba(30, 58, 138, 0.5);
+  --color-yellow-accent: #FACC15;
+  --color-yellow-glow: rgba(250, 204, 21, 0.5);
+}
+
+@utility glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@utility glass-navy {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(30, 58, 138, 0.1);
+  border: 1px solid rgba(30, 58, 138, 0.2);
+}
+
+@utility text-outline {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.2);
+  color: transparent;
+}
+
+@utility text-outline-yellow {
+  -webkit-text-stroke: 1px var(--color-yellow-accent);
+  color: transparent;
+}
+
+@utility glow-navy {
+  box-shadow: 0 0 20px rgba(0, 0, 128, 0.4);
+}
+
+@utility glow-yellow {
+  box-shadow: 0 0 20px rgba(255, 255, 0, 0.3);
+}
+
+@layer base {
+  body {
+    @apply bg-[#05070A] text-white selection:bg-yellow-400 selection:text-black;
+    font-family: var(--font-sans);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
